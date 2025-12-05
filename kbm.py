@@ -34,7 +34,7 @@ class Tools:
         api_url = "http://103.56.235.250:7000/api/v1/knowledge/list"
         
         headers = {
-            "Authorization": f"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjE4M2E3ZjY5LTJjZmQtNGViNC04ZTcyLTQ0ZjFiZWMwMTMxYSIsImV4cCI6MTc2NzI0NjM2MiwianRpIjoiNmI2NDZlMjgtYjlkZi00ZDRmLTkxY2ItODdmYmViMjBhZWY1In0.whBs5D9UfDVnxJNqJKPkNCzWZq0K-CnSuo6PtKSk7m8",
+            "Authorization": f"Bearer {self.valves.api_token}",
             "Content-Type": "application/json" 
         }
         
@@ -82,4 +82,5 @@ class Tools:
                 )
         
         except requests.exceptions.RequestException as e:
+
             return f"Terjadi kesalahan saat memanggil API: {e}"
